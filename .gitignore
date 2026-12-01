@@ -1,0 +1,28 @@
+# Firebase local state and logs
+.firebase/
+firebase-debug.log*
+firebase-debug.*.log*
+ui-debug.log*
+database-debug.log*
+firestore-debug.log*
+
+# Secrets: never commit credentials or service account keys
+*.pem
+*.key
+*.p12
+.env
+.env.*
+*service-account*.json
+*-credentials.json
+credentials.json
+
+# Node (if tooling is added later)
+node_modules/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Local tool settings
+.claude/
