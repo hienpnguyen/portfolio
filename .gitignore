@@ -26,3 +26,6 @@ node_modules/
 
 # Local tool settings
 .claude/
+
+# Local-only notes for Claude Code (hosting/CI identifiers)
+CLAUDE.local.md
