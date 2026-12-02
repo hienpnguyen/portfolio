@@ -16,11 +16,11 @@
         ]
       },
       {
-        "source": "{/,**/!(*.@(css|svg|png|ico|jpg))}",
+        "source": "{/,**/!(*.@(css|svg|png|ico|jpg|xml|txt))}",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {
-        "source": "**/*.@(css|svg|png|ico|jpg)",
+        "source": "**/*.@(css|svg|png|ico|jpg|xml|txt)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
       }
     ]

@@ -241,3 +241,57 @@ section.intro {
 
 .notfound { border-top: 0; padding-block: 3rem; }
 .notfound .tagline { margin-bottom: 1.25rem; }
+
+/* Travel & food */
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.place {
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.place h3 { font-size: 1.125rem; }
+.place p { margin: 0.35rem 0 0.9rem; color: var(--muted); }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.favorites-label { margin: 1.75rem 0 0.6rem; }
+.favorites { margin: 0; padding-left: 1.15rem; }
+.favorites li { margin-bottom: 0.35rem; }
+.favorites li::marker { color: var(--accent); }
+
+/* Print: clean resume-style output, light colors, no chrome */
+@media print {
+  :root {
+    --bg: #fff; --surface: #fff; --text: #000; --muted: #444;
+    --border: #ccc; --accent: #000;
+  }
+  @page { margin: 0.6in; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .skip-link, .site-header, .site-footer, .photo, .no-print { display: none !important; }
+  main { max-width: none; padding: 0; }
+  section { padding-block: 0.6rem; break-inside: auto; }
+  section.intro { padding-block: 0 0.6rem; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 13pt; margin-bottom: 0.5rem; }
+  .job { break-inside: avoid; }
+  .job + .job { margin-top: 0.8rem; }
+  a { color: #000; text-decoration: none; }
+  .contact a::after { content: ""; }
+}
+
