@@ -1,0 +1,75 @@
+# Deploys every pull request to a temporary Firebase preview URL (expires after 7 days)
+# and comments the link on the PR. Production is untouched until the PR is merged.
+name: Preview
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write       # keyless sign-in to Google Cloud (Workload Identity Federation)
+  pull-requests: write  # comment the preview link
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Pull requests from forks never get deploy access.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check the stylesheet version was bumped
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          base="origin/${BASE_REF}"
+          if git diff --name-only "$base"...HEAD | grep -qx 'public/styles.css'; then
+            if ! git diff "$base"...HEAD -- public/index.html | grep -q '^+.*styles\.css?v='; then
+              echo "::error file=public/index.html::styles.css changed but its ?v= version wasn't bumped. See README > Deploy."
+              exit 1
+            fi
+          fi
+          echo "Stylesheet version check passed."
+
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/117916970694/locations/global/workloadIdentityPools/github/providers/portfolio-repo
+          service_account: github-deployer@hien-thenguyens-dev.iam.gserviceaccount.com
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Deploy to preview channel
+        id: deploy
+        env:
+          CHANNEL: pr-${{ github.event.pull_request.number }}
+        run: |
+          npx --yes firebase-tools@15.37.0 hosting:channel:deploy "$CHANNEL" \
+            --expires 7d --project hien-thenguyens-dev --json > deploy.json
+          url=$(jq -r '.result | to_entries[0].value.url' deploy.json)
+          expires=$(jq -r '.result | to_entries[0].value.expireTime' deploy.json)
+          test -n "$url" && test "$url" != "null"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "expires=$expires" >> "$GITHUB_OUTPUT"
+          echo "Preview: $url"
+
+      - name: Comment the preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.deploy.outputs.url }}
+          EXPIRES: ${{ steps.deploy.outputs.expires }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          body="🔍 **Preview:** $URL
+
+          Built from \`${SHA:0:7}\`, expires $EXPIRES. Merging to \`main\` deploys to https://hien.thenguyens.dev."
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body" --edit-last --create-if-none
