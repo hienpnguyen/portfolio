@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hien Nguyen · Senior Software Engineer</title>
-  <meta name="description" content="Hien Nguyen is a senior software engineer at PayPal working on Java, Spring Boot and distributed systems on GCP.">
+  <meta name="description" content="Hien Nguyen is a senior software engineer at PayPal building backend systems with Java, Spring Boot and GCP, with a background in lending, underwriting and verification platforms.">
   <link rel="canonical" href="https://hien.thenguyens.dev/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
@@ -13,10 +13,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://hien.thenguyens.dev/">
   <meta property="og:title" content="Hien Nguyen · Senior Software Engineer">
-  <meta property="og:description" content="Senior software engineer at PayPal. Java, Spring Boot, distributed systems and GCP.">
+  <meta property="og:description" content="Senior software engineer at PayPal. Backend systems with Java, Spring Boot and GCP.">
   <meta property="og:image" content="https://hien.thenguyens.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
       <ul>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -41,60 +41,103 @@
 
   <main id="main">
     <section class="intro" aria-labelledby="intro-heading">
+      <img class="photo" src="/photo-768.jpg" srcset="/photo-768.jpg 768w, /photo-1344.jpg 1344w" sizes="(min-width: 42rem) 42rem, 100vw" width="1344" height="756" alt="Hien Nguyen smiling in sunglasses, sitting on a ledge with the Bay Bridge behind him">
       <h1 id="intro-heading">Hien Nguyen</h1>
       <p class="tagline">Senior Software Engineer at PayPal</p>
-      <p>
-        I build backend systems with Java and Spring Boot, with a focus on
-        distributed systems running on Google Cloud. Much of my domain
-        experience is in underwriting and verification systems.
-      </p>
+      <div class="intro-body">
+        <p>
+          I build backend systems with Java and Spring Boot. At PayPal I work on the
+          Promotions Platform, which powers merchant offers and cashback rewards for
+          PayPal and Venmo.
+        </p>
+        <p>
+          Before that, I spent four and a half years at Prosper on the personal loan
+          platform, working on underwriting, real-time credit decisioning and customer
+          verification. I've been shipping software since 2015, and I like distributed
+          systems, event-driven workflows and making production easier to understand.
+        </p>
+        <p>
+          Outside of work, I love traveling and experiencing local cultures, which
+          for me mostly means eating my way through new places. Back home, I lift
+          weights and go for light jogs.
+        </p>
+      </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
-      <ol class="timeline">
-        <li>
+
+      <article class="job">
+        <header>
           <h3>PayPal</h3>
-          <p class="role">Senior Software Engineer · current</p>
-        </li>
-        <li>
+          <p class="dates"><time datetime="2026-06">Jun 2026</time> – Present</p>
+          <p class="role">Senior Software Engineer</p>
+        </header>
+        <p class="context">Promotions Platform: merchant offers and cashback rewards for PayPal and Venmo</p>
+      </article>
+
+      <article class="job">
+        <header>
           <h3>Prosper Marketplace</h3>
-          <p class="role">Senior Engineer</p>
-        </li>
-        <li>
-          <h3>Cisco</h3>
-          <p class="role">Earlier role</p>
-        </li>
-        <li>
+          <p class="dates"><time datetime="2022-01">Jan 2022</time> – <time datetime="2026-06">Jun 2026</time></p>
+          <p class="role">Senior Software Engineer</p>
+        </header>
+        <p class="context">Personal Loan platform: application funnel, real-time credit decisioning and customer verification</p>
+        <ul>
+          <li>Led an underwriting platform upgrade that replaced a legacy Drools rules engine with a more scalable design, improving maintainability and increasing loan originations by $20M/month.</li>
+          <li>Designed and executed the migration of 8M+ documents from legacy distributed storage to Google Cloud Storage, using a phased rollout with zero downtime.</li>
+          <li>Built customer verification systems that integrate external financial data providers such as Plaid, using event-driven Pub/Sub workflows with retry and reprocessing to raise auto-approval rates and reduce manual review.</li>
+          <li>Partnered with Risk and Data Science on real-time decisioning, including rule evaluation, feature sourcing and fraud signal integration.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <header>
           <h3>GetInsured</h3>
-          <p class="role">Earlier role</p>
-        </li>
-      </ol>
-      <p class="education"><strong>Education:</strong> Computer engineering</p>
+          <p class="dates"><time datetime="2019-03">Mar 2019</time> – <time datetime="2021-12">Dec 2021</time></p>
+          <p class="role">Senior Software Engineer</p>
+        </header>
+        <ul>
+          <li>Built internal configuration and reporting dashboards with React, GraphQL and Spring Boot on AWS GovCloud.</li>
+          <li>Designed an HTTP retry architecture that saved requests failing with 5xx errors for later re-attempts.</li>
+          <li>Built Spring Batch jobs that asynchronously verify applicant information with the IRS, Social Security Administration and Medicare.</li>
+          <li>Implemented end-to-end changes for Covered California to support expanded state subsidies, and upgraded a monolithic codebase to Spring 5 and OpenJDK 16.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <header>
+          <h3>Cisco</h3>
+          <p class="dates"><time datetime="2015-02">Feb 2015</time> – <time datetime="2019-03">Mar 2019</time></p>
+          <p class="role">Software Engineer</p>
+        </header>
+        <ul>
+          <li>Helped build a QA automation framework that automated most of the team's regression tests, using Jenkins, Spring MVC, AngularJS and MongoDB.</li>
+          <li>Helped rebuild a legacy JSP accruals application as a cloud-native Spring Boot and AngularJS app, and migrate team applications to OpenShift.</li>
+          <li>Developed microservices for internal tooling, document management and system-to-system data integration.</li>
+        </ul>
+      </article>
     </section>
 
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">Skills</h2>
-      <h3 class="label">Engineering</h3>
-      <ul class="tags">
-        <li>Java</li>
-        <li>Spring Boot</li>
-        <li>Distributed systems</li>
-        <li>Google Cloud Platform (GCP)</li>
-      </ul>
-      <h3 class="label">Domain</h3>
-      <ul class="tags">
-        <li>Underwriting systems</li>
-        <li>Verification systems</li>
-      </ul>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Java, Kotlin, TypeScript, SQL</dd></div>
+        <div><dt>Backend</dt><dd>Spring Boot, Node.js, distributed systems, microservices</dd></div>
+        <div><dt>APIs</dt><dd>REST, GraphQL</dd></div>
+        <div><dt>Frontend</dt><dd>React</dd></div>
+        <div><dt>Cloud</dt><dd>GCP, Kubernetes, Docker, Terraform</dd></div>
+        <div><dt>Messaging &amp; data</dt><dd>Pub/Sub, RabbitMQ, BigQuery</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, Oracle, SQL Server, Spanner, Firestore, Cloud Storage</dd></div>
+        <div><dt>Observability</dt><dd>Datadog, New Relic, Splunk, logging and tracing</dd></div>
+        <div><dt>Tooling</dt><dd>GitHub Actions, Jenkins, Maven, Gradle</dd></div>
+        <div><dt>Domains</dt><dd>Lending and underwriting, credit decisioning, customer verification, promotions and rewards</dd></div>
+      </dl>
     </section>
 
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <div class="placeholder" role="note">
-        <p class="placeholder-badge">Coming soon</p>
-        <p>Project write-ups will go here. Check back later.</p>
-      </div>
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <p class="edu"><strong>B.S. in Computer Engineering</strong><br>San José State University · <time datetime="2014-12">2014</time></p>
     </section>
 
     <section id="contact" aria-labelledby="contact-heading">
