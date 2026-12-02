@@ -38,13 +38,47 @@ python3 -m http.server 8000 --directory public
 
 ## Deploy
 
-Deploys are manual for now.
+Deploys run automatically through GitHub Actions:
+
+| Event | Workflow | Result |
+|---|---|---|
+| Open or update a pull request to `main` | `.github/workflows/preview.yml` | Deploys to a temporary preview URL (expires in 7 days) and comments the link on the PR |
+| Merge or push to `main` | `.github/workflows/deploy.yml` | Deploys to https://hien.thenguyens.dev and checks that it loads |
+
+So the usual flow is: branch → open a PR → check the preview link → merge.
+**Anything merged to `main` goes live.** You can also re-run a production deploy from the
+**Actions** tab (Deploy → Run workflow).
+
+**If you changed `styles.css`**, bump its version in every page. For example, change
+`/styles.css?v=3` to `?v=4` in `public/index.html` and `public/404.html`.
+CSS is cached for an hour, so without the bump, returning visitors could see new HTML with an old
+stylesheet. The preview workflow fails if `styles.css` changed and the version wasn't bumped.
+
+### How GitHub signs in to Google (no keys)
+
+The workflows use **Workload Identity Federation**. Each run gets a short-lived token, so there is
+no service account key anywhere.
+
+- Service account: `github-deployer@hien-thenguyens-dev.iam.gserviceaccount.com`, with only the
+  **Firebase Hosting Admin** role.
+- Workload identity pool `github`, provider `portfolio-repo`. It trusts only GitHub Actions tokens
+  from this repository's numeric ID (`1478907000`) and owner ID (`23264968`), so a renamed or
+  re-created repo can't use it.
+- Pull requests from forks never run the deploy step.
+
+To revoke CI access entirely, run this, or delete the `github-deployer` service account:
+
+```bash
+gcloud iam workload-identity-pools delete github --location global --project hien-thenguyens-dev
+```
+
+### Manual deploy (fallback)
 
 ```bash
 firebase deploy --only hosting
 ```
 
-To try a change on a temporary URL before it goes live:
+To try a change on a temporary URL from your machine:
 
 ```bash
 firebase hosting:channel:deploy preview --expires 7d
@@ -103,5 +137,5 @@ for q in "thenguyens.dev MX" "thenguyens.dev TXT" "sig1._domainkey.thenguyens.de
 ## Secrets
 
 There aren't any. `.firebaserc` contains only the project ID, which is fine to commit. Never commit
-service account keys, CI tokens or `.env` files. `.gitignore` blocks the common names. When CI/CD is
-added later, use GitHub's Workload Identity Federation or repository secrets, not a key file in the repo.
+service account keys, CI tokens or `.env` files. `.gitignore` blocks the common names. CI uses
+keyless Workload Identity Federation (see Deploy), so there are no GitHub secrets either.

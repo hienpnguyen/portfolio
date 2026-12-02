@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hien.thenguyens.dev/sitemap.xml
