@@ -59,14 +59,20 @@ stylesheet. The preview workflow fails if `styles.css` changed and the version w
 The workflows use **Workload Identity Federation**. Each run gets a short-lived token, so there is
 no service account key anywhere.
 
-- Service account: `github-deployer@hien-thenguyens-dev.iam.gserviceaccount.com`, with only the
-  **Firebase Hosting Admin** role.
-- Workload identity pool `github`, provider `portfolio-repo`. It trusts only GitHub Actions tokens
-  from this repository's numeric ID (`1478907000`) and owner ID (`23264968`), so a renamed or
-  re-created repo can't use it.
+- The deploy service account has only the **Firebase Hosting Admin** role.
+- The workload identity provider trusts only GitHub Actions tokens from this repository's and
+  owner's numeric IDs, so a renamed or re-created repo can't use it.
 - Pull requests from forks never run the deploy step.
+- The provider name and service account email are stored as repository secrets
+  (**Settings → Secrets and variables → Actions**):
+  - `GCP_WORKLOAD_IDENTITY_PROVIDER`
+  - `GCP_SERVICE_ACCOUNT`
 
-To revoke CI access entirely, run this, or delete the `github-deployer` service account:
+  They're identifiers, not credentials, but storing them as secrets keeps them out of the code
+  and masks them in the public Actions logs.
+
+To revoke CI access entirely, run this, or delete the deploy service account in the Google Cloud
+console:
 
 ```bash
 gcloud iam workload-identity-pools delete github --location global --project hien-thenguyens-dev
